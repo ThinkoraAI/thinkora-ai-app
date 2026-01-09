@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login – Thinkora AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="center">
+  <div class="card">
+    <h2>Login</h2>
+
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <p style="text-align:center;margin-top:10px;">
+      No account? <a href="register.html">Register</a>
+    </p>
+  </div>
+</div>
+
+<script>
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (data.error) {
+    alert(data.error);
+    return;
+  }
+
+  localStorage.setItem("authToken", data.token);
+  localStorage.setItem("userPlan", data.plan);
+  localStorage.setItem("userPurpose", data.purpose || "general");
+
+  // 🔑 Onboarding check
+  if (!localStorage.getItem("onboardingCompleted")) {
+    window.location.href = "onboarding.html";
+  } else {
+    window.location.href = "index.html";
+  }
+}
+</script>
+
+</body>
+</html>

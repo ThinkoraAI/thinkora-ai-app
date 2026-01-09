@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thinkora AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<script>
+  if (!localStorage.getItem("authToken")) {
+    window.location.href = "login.html";
+  } else if (!localStorage.getItem("onboardingCompleted")) {
+    window.location.href = "onboarding.html";
+  }
+</script>
+
+<div class="sidebar">
+  <h2>Thinkora AI</h2>
+  <button onclick="newChat()">➕ New Chat</button>
+  <div id="chatList"></div>
+  <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="main">
+  <div class="header">
+    <span>Smart answers. Better thinking.</span>
+
+    <label style="font-size:13px;">
+      <input id="voiceToggle" type="checkbox" onchange="toggleVoice(this.checked)" />
+      🔊 Read replies
+    </label>
+
+    <div id="usageBadge" class="usage-badge"></div>
+  </div>
+
+  <div id="upgradeBanner" class="upgrade-banner hidden">
+    <span>💎 <strong>Upgrade to Thinkora Pro</strong> — Unlimited messages, no ads.</span>
+    <button onclick="goPro()">Upgrade</button>
+  </div>
+
+  <div id="chat" class="chat"></div>
+
+  <div class="input-area">
+    <input id="imageInput" type="file" accept="image/*" hidden />
+
+    <button onclick="selectImage()">🖼️</button>
+    <button id="micBtn">🎤</button>
+
+    <textarea id="question" rows="2" placeholder="Message Thinkora AI..."></textarea>
+
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
